@@ -1,0 +1,89 @@
+{
+  "schemaVersion": 1,
+  "product": "OffStage",
+  "version": "0.7.6",
+  "releaseTag": "v0.7.6",
+  "recordedAtUTC": "2026-12-29T14:29:34Z",
+  "repositories": {
+    "releaseArtifacts": "https://github.com/yayan-web/OffStage-Releases",
+    "source": "https://github.com/yayan-web/OffStage",
+    "sourceVisibility": "private-source-available-proprietary"
+  },
+  "officialChannels": [
+    "https://offstage.xin/",
+    "https://github.com/yayan-web/OffStage-Releases/releases/tag/v0.7.6",
+    "https://apps.microsoft.com/detail/9NPHG4SCR9MD"
+  ],
+  "artifacts": {
+    "githubReleaseExecutable": {
+      "file": "OffStage-v0.7.6.exe",
+      "bytes": 5682688,
+      "sha256": "cea481eaa57e68fe0634ee755438c12f3ceb3594aad89f3b9ddede8bd5ab9686",
+      "official": true,
+      "channel": "GitHub Releases",
+      "signature": "NotSigned"
+    },
+    "storeLocalBuildOutput": {
+      "file": "OffStage-0.7.6.0-x64.msix",
+      "bytes": 3443920,
+      "sha256": "623a002d7c5796fad273352fa39deb0c029949527acc40e5514a1964286735cf",
+      "official": false,
+      "role": "localStoreBuildOutputOnly",
+      "signature": "NotSigned"
+    }
+  },
+  "source": {
+    "commit": "827e9a3423ed887fff5686fdc7db7004ae212e1b",
+    "note": "Source-available, not open source. The source repository was private when this record was compiled."
+  },
+  "build": {
+    "publishedExecutableBytes": 5682688,
+    "publishedExecutableSha256": "cea481eaa57e68fe0634ee755438c12f3ceb3594aad89f3b9ddede8bd5ab9686",
+    "independentCleanBuild": "succeeded-offline-in-separate-target-directory",
+    "independentRebuild": {
+      "bytes": 5679104,
+      "sha256": "3809fdcbd8c2dae6291b5cb9605e080c70742bb20baff7a985dea0013ecb90ca",
+      "byteIdenticalToPublished": false
+    },
+    "bitForBitReproducibleClaim": false,
+    "note": "Clean rebuild succeeded from the recorded checkout, but differs in size and digest from the published asset. Equivalence of the two binaries is not claimed.",
+    "toolchain": {
+      "cargo": "1.100.1",
+      "cargoCommit": "3acc79c0c",
+      "rustc": "1.100.1",
+      "rustcCommit": "20ddd01716a87c0fcf06ae4752d85a4abc15bcdf",
+      "gccImplementation": "gcc_impl_win-64 13.2.0",
+      "binutils": "2.46.1"
+    }
+  },
+  "sbom": {
+    "file": "offstage-rust-v0.7.6.cdx.json",
+    "bytes": 192177,
+    "sha256": "aaae67e32b5011501da9c43ef7dfc5c8a4f6677067ed57415ddc253359aa7707",
+    "format": "CycloneDX",
+    "specVersion": "1.5",
+    "components": 182,
+    "dependencies": 183,
+    "target": "x86_64-pc-windows-gnu",
+    "normalized": true,
+    "schemaValidation": "passed-cyclonedx-1.5-draft7"
+  },
+  "thirdPartyNotices": {
+    "file": "THIRD_PARTY_NOTICES.md",
+    "bytes": 18758,
+    "sha256": "3bddf8c41048a2a3e918e3b56a912393233e7fa78e1b72761f3dcf685c0a9180",
+    "note": "Readable inventory derived from SBOM; not legal advice and does not replace upstream licence texts."
+  },
+  "attestation": {
+    "status": "to-be-recorded-after-workflow",
+    "scope": "GitHub build provenance for the published executable digest; not an audit, malware guarantee or source-to-binary equivalence proof."
+  },
+  "authenticode": {
+    "githubExecutable": "NotSigned",
+    "localStorePackage": "NotSigned"
+  },
+  "registrations": {
+    "copyright": "No registration claimed",
+    "trademark": "No registration claimed"
+  }
+}

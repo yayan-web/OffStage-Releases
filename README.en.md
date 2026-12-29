@@ -88,6 +88,9 @@ The hexadecimal value should match the hash above (case-insensitive).
 
 - [Privacy Notice (English)](PRIVACY.md) · [隐私声明（简体中文）](PRIVACY.zh-CN.md)
 - [Issues and feedback](https://github.com/yayan-web/OffStage-Releases/issues) · [Support page](https://gengleida.cn/support/)
-- [Copyright notice](COPYRIGHT.md)
+- [Copyright notice](COPYRIGHT.md) · [Trademark and brand-use policy](TRADEMARKS.md) · [Report a security vulnerability](SECURITY.md)
+- [Release verification, SBOM and provenance](docs/RELEASE_VERIFICATION.md) · [Third-party Rust components and licences](docs/THIRD_PARTY_NOTICES.md)
 
 OffStage's compiled builds and documentation are provided under [COPYRIGHT.md](COPYRIGHT.md). This repository contains no source code and grants no open-source licence.
+
+Release binaries are not commercially code-signed; download from an official channel and check the hash. The [verification record](docs/RELEASE_VERIFICATION.md) states plainly where the clean rebuild differs from the published bytes, what GitHub provenance can establish, and what is not a security audit or legal registration.

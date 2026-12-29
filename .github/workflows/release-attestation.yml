@@ -1,0 +1,79 @@
+name: Release artifact attestation
+
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Existing release tag to attest (for example v0.7.6)
+        required: true
+        default: v0.7.6
+        type: string
+
+permissions:
+  contents: read
+  id-token: write
+  attestations: write
+
+jobs:
+  attest-release:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    env:
+      RELEASE_TAG: ${{ github.event_name == 'release' && github.event.release.tag_name || inputs.tag }}
+      RELEASE_ASSET: OffStage-v0.7.6.exe
+    steps:
+      - name: Check out checksum evidence
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+
+      - name: Check tag and required evidence
+        shell: bash
+        run: |
+          set -euo pipefail
+          [[ "$RELEASE_TAG" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]
+          test "$RELEASE_TAG" = "v0.7.6"
+          test -f "evidence/$RELEASE_TAG/SHA256SUMS"
+          (cd "evidence/$RELEASE_TAG" && sha256sum -c --ignore-missing SHA256SUMS)
+
+      - name: Download the official release asset and verify its checksum
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          rm -f "evidence/$RELEASE_TAG/$RELEASE_ASSET"
+          gh release download "$RELEASE_TAG" \
+            --repo "$GITHUB_REPOSITORY" \
+            --pattern "$RELEASE_ASSET" \
+            --dir "evidence/$RELEASE_TAG"
+          (cd "evidence/$RELEASE_TAG" && sha256sum -c SHA256SUMS)
+
+      - name: Attest the published executable digest
+        id: attest
+        uses: actions/attest-build-provenance@4d101475d8b20a2381f78447822ac1eab6504dd8
+        with:
+          subject-path: evidence/${{ env.RELEASE_TAG }}/${{ env.RELEASE_ASSET }}
+          attestation-name: OffStage ${{ env.RELEASE_TAG }} Windows release executable
+          show-summary: true
+
+      - name: Retain the signed attestation bundle
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: offstage-${{ env.RELEASE_TAG }}-attestation-bundle
+          path: ${{ steps.attest.outputs.bundle-path }}
+          if-no-files-found: error
+          retention-days: 90
+
+      - name: Record verification references
+        shell: bash
+        run: |
+          {
+            echo "## OffStage $RELEASE_TAG artifact attestation"
+            echo "- Attestation: ${{ steps.attest.outputs.attestation-url }}"
+            echo "- Workflow run: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+            echo "- Verifier: \`gh attestation verify $RELEASE_ASSET --repo $GITHUB_REPOSITORY\`"
+            echo "- Scope: proves the official workflow observed this subject digest; not a security audit."
+          } >> "$GITHUB_STEP_SUMMARY"

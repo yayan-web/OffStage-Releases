@@ -1,0 +1,33 @@
+name: Brand impersonation watch
+
+on:
+  schedule:
+    # Every Monday at 03:17 UTC. GitHub may delay scheduled jobs.
+    - cron: "17 3 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  watch:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+
+      - name: Scan public GitHub signals
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python3 .github/scripts/brand_watch.py --output-dir artifacts/brand-watch
+
+      - name: Retain weekly report
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: brand-watch-${{ github.run_id }}-${{ github.run_attempt }}
+          path: artifacts/brand-watch/
+          if-no-files-found: error
+          retention-days: 90

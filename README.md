@@ -88,6 +88,9 @@ Get-FileHash .\OffStage-v0.7.6.exe -Algorithm SHA256
 
 - [隐私声明（简体中文）](PRIVACY.zh-CN.md) · [Privacy Notice (English)](PRIVACY.md)
 - [问题与反馈](https://github.com/yayan-web/OffStage-Releases/issues) · [支持页面](https://gengleida.cn/support/)
-- [版权声明](COPYRIGHT.md)
+- [版权声明](COPYRIGHT.md) · [商标与品牌使用](TRADEMARKS.md) · [安全漏洞报告](SECURITY.md)
+- [发布校验、SBOM 与来源记录](docs/RELEASE_VERIFICATION.md) · [Rust 第三方组件与许可证清单](docs/THIRD_PARTY_NOTICES.md)
 
 OffStage 会按 [COPYRIGHT.md](COPYRIGHT.md) 的条款提供编译版本和文档；本仓库不包含源代码，也不提供开源许可证。
+
+发布包未做商业代码签名；请从官方渠道下载后核对哈希。清理构建与官方发布的字节差异、GitHub 来源证明的适用范围，以及“哪些不是安全审计或法律注册”，都在[发布验证说明](docs/RELEASE_VERIFICATION.md)中如实列明。
