@@ -19,6 +19,9 @@ jobs:
         with:
           persist-credentials: false
 
+      - name: Test brand-watch triage rules
+        run: python3 .github/scripts/test_brand_watch.py
+
       - name: Scan public GitHub signals
         env:
           GITHUB_TOKEN: ${{ github.token }}

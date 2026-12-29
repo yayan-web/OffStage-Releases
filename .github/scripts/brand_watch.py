@@ -8,13 +8,16 @@ from urllib.error import HTTPError
 import argparse
 import json
 import os
-import re
 import sys
+import time
 
 API = "https://api.github.com"
 ALLOWED = {"yayan-web/offstage-releases", "yayan-web/offstage"}
 OFFICIAL_MARKERS = ["offstage.xin", "9nphg4scr9md", "offstage-v0.7.6.exe", "yayan-web/offstage-releases"]
 RISK_TERMS = ["free download", "crack", "repack", "activator", "免费下载", "破解", "激活工具", "官方下载", "绿色版"]
+# These are redistribution or tampering terms. Generic marketing phrases such as
+# "free download" stay report-only even when an official identifier is present.
+AUTO_ISSUE_RISK_TERMS = ["crack", "repack", "activator", "keygen", "破解", "激活工具", "绿色版"]
 REPO_QUERIES = [
     'offstage in:name,description,readme',
     '"offstage.xin" in:readme,description',
@@ -37,13 +40,22 @@ class GitHub:
         if data is not None:
             headers["Content-Type"] = "application/json"
         req = Request(url, data=data, headers=headers, method=method)
-        try:
-            with urlopen(req, timeout=45) as response:
-                raw = response.read()
-                return json.loads(raw.decode("utf-8")) if raw else None
-        except HTTPError as exc:
-            detail = exc.read().decode("utf-8", "replace")[:800]
-            raise RuntimeError("GitHub %s %s: HTTP %s %s" % (method, url, exc.code, detail)) from None
+        for attempt in range(4):
+            try:
+                with urlopen(req, timeout=45) as response:
+                    raw = response.read()
+                    return json.loads(raw.decode("utf-8")) if raw else None
+            except HTTPError as exc:
+                detail = exc.read().decode("utf-8", "replace")[:800]
+                if exc.code in (403, 429) and attempt < 3 and ("rate" in detail.lower() or exc.code == 429):
+                    retry_after = exc.headers.get("Retry-After")
+                    try:
+                        delay = float(retry_after)
+                    except (TypeError, ValueError):
+                        delay = float(8 * (attempt + 1))
+                    time.sleep(min(max(delay + 1, 2), 35))
+                    continue
+                raise RuntimeError("GitHub %s %s: HTTP %s %s" % (method, url, exc.code, detail)) from None
 
 def search(client, kind, query):
     result = []
@@ -54,9 +66,6 @@ def search(client, kind, query):
         if len(items) < 50:
             break
     return result
-
-def normalized_name(name):
-    return re.sub(r"[^a-z0-9]", "", name.lower())
 
 def triage(repositories, code_results):
     by_repo = {}
@@ -97,11 +106,14 @@ def triage(repositories, code_results):
             continue
         # Broad mentions without official identifiers are kept as low-noise inventory only.
         brand_mention = "offstage" in (entry["name"] + " " + entry["description"]).lower()
-        norm = normalized_name(entry["name"])
-        collision = not entry["fork"] and (norm == "offstage" or norm.startswith("offstage")) and ("-" in entry["name"] or "_" in entry["name"] or norm == "offstage")
         markers = entry["official_markers"]
         risk = [term for term in RISK_TERMS if term in low]
-        if (collision or (brand_mention and markers and risk)):
+        # A generic project named "offstage" is not evidence of impersonation.
+        # Auto-issue only when exact official identifiers AND explicit
+        # redistribution/tampering wording are both present. Everything else is
+        # kept in the report for a human to review without opening an issue.
+        auto_risk = [term for term in AUTO_ISSUE_RISK_TERMS if term in low]
+        if markers and auto_risk:
             confidence, action = "high", "auto-issue-for-human-review"
         elif markers or brand_mention:
             confidence, action = "medium" if markers else "low", "report-only"
@@ -152,6 +164,7 @@ def main():
         for query in CODE_QUERIES:
             try: code_results.extend(search(client, "code", query))
             except Exception as exc: errors.append(str(exc))
+            time.sleep(2)
         if len(errors) == len(REPO_QUERIES) + len(CODE_QUERIES):
             raise SystemExit("All searches failed: " + " | ".join(errors))
     findings = triage(repositories, code_results)
