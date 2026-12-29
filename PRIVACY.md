@@ -1,7 +1,7 @@
 # Privacy Notice · OffStage
 
-**Applies to:** OffStage v0.7.4 (Windows x64)
-**Effective:** 2026-12-22
+**Applies to:** OffStage v0.7.6 (Windows x64)
+**Effective:** 2026-12-29
 
 **English** · [简体中文](PRIVACY.zh-CN.md)
 
@@ -56,10 +56,10 @@ If a future version adds a networked feature or other material change to these p
 
 ## 5. Security and scope
 
-OffStage changes how selected windows appear in screen capture on the local Windows session. It is not an anti-malware product or a boundary against an administrator, kernel-level recorder, camera, or someone looking at your physical screen. OffStage is distributed as compiled builds; its source code is not publicly distributed. Download official builds from the [official Releases repository](https://github.com/yayan-web/OffStage-Releases/releases) or the [official website](https://offstage.xin/) and verify the published SHA-256 checksum.
+OffStage changes how selected windows appear in screen capture on the local Windows session. It is not an anti-malware product or a boundary against an administrator, kernel-level recorder, camera, or someone looking at your physical screen. The source is published in the [OffStage repository](https://github.com/yayan-web/OffStage). Download official builds from its GitHub Releases page and verify the published SHA-256 checksum.
 
 ## 6. Questions and changes
 
-For privacy questions or data-flow reports, open an issue in [the OffStage Releases repository](https://github.com/yayan-web/OffStage-Releases/issues). Do not post access tokens, private window contents or other sensitive information in a public issue.
+For privacy questions or data-flow reports, open an issue in [the OffStage repository](https://github.com/yayan-web/OffStage/issues). Do not post access tokens, private window contents or other sensitive information in a public issue.
 
 This notice applies to the version named above and is updated when data practices change.

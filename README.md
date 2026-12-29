@@ -2,7 +2,7 @@
 
 [简体中文](README.md) | [English](README.en.md)
 
-**当前版本：v0.7.4（公开演示版）**
+**当前版本：v0.7.6**
 
 OffStage 是一款完全免费的 Windows 窗口隐私工具。选择本机正在显示的窗口，让它在屏幕共享、直播、录屏或截图中**消失**，或者显示为**黑屏**；窗口在你自己的屏幕上仍然正常显示、正常操作。OffStage 不会最小化窗口，也不会把它从你的屏幕上藏起来。
 
@@ -10,22 +10,22 @@ OffStage 是一款完全免费的 Windows 窗口隐私工具。选择本机正�
 
 > 本仓库只发布编译好的公开演示版本、使用说明和隐私声明，不公开源代码。请从本仓库 Releases、官方网站或 Microsoft Store 获取官方版本。
 
-## 下载 v0.7.4
+## 下载 v0.7.6
 
-- [OffStage-v0.7.4.exe](https://github.com/yayan-web/OffStage-Releases/releases/download/v0.7.4/OffStage-v0.7.4.exe)
-- [OffStage-v0.7.4.exe.sha256](https://github.com/yayan-web/OffStage-Releases/releases/download/v0.7.4/OffStage-v0.7.4.exe.sha256)
+- [OffStage-v0.7.6.exe](https://github.com/yayan-web/OffStage-Releases/releases/download/v0.7.6/OffStage-v0.7.6.exe)
+- [OffStage-v0.7.6.exe.sha256](https://github.com/yayan-web/OffStage-Releases/releases/download/v0.7.6/OffStage-v0.7.6.exe.sha256)
 - 官网页面会持续提供最新版；GitHub 和 Microsoft Store 的更新可能存在延迟。
 
 **SHA-256：**
 
 ```text
-157CA2FB6CEE6D72B59C7B14993D8283E6376027168AB121FAE8E31B291800E6  OffStage-v0.7.4.exe
+CEA481EAA57E68FE0634EE755438C12F3CEB3594AAD89F3B9DDEDE8BD5AB9686  OffStage-v0.7.6.exe
 ```
 
 下载后可在 PowerShell 中核对：
 
 ```powershell
-Get-FileHash .\OffStage-v0.7.4.exe -Algorithm SHA256
+Get-FileHash .\OffStage-v0.7.6.exe -Algorithm SHA256
 ```
 
 计算结果的十六进制值应与上方一致（不区分大小写）。
@@ -53,11 +53,12 @@ Get-FileHash .\OffStage-v0.7.4.exe -Algorithm SHA256
 - **异常退出可恢复**：保护记录和恢复所需的所有权信息保存在本机。若上次异常退出时保护仍生效，下次启动只会尝试恢复原状，不会再次保护；记录不可读或不可写时会保留原文件并显示错误。
 - **本机隐私**：无需账号，无遥测、无广告 SDK、无统计分析、无自动更新检查；窗口列表和处理逻辑都在本机运行。发送的网络请求只来自你主动打开官网、商店或支持页面，或下载更新时的浏览器/GitHub。
 
-## v0.7.4 重点
+## v0.7.6 重点
 
-- 新增或完善：新窗口事件快速预检、首次从托盘唤出隐藏窗口时的预保护，以及 32 位窗口的托盘隐藏缓存保护。
-- 修复托盘退出可能无响应或挂起、恢复时的竞态、过期的 DWM 记录，以及 QQ 恢复时反复报 DWM `0x80070057` 的输入法辅助窗口问题。
-- v0.7.4 是稳定的 Windows x64 免费版本；64 位与 32 位目标都支持，发布版未做商业代码签名。
+- **全新品牌图标**：深午夜蓝圆角底、酒红丝绒舞台幕与浅蓝磨砂玻璃窗；同步更新应用图标、系统托盘图标、官网与社交分享图，以及 Microsoft Store 包内素材。
+- **修复微信重新打开时的闪白屏**：隐藏到托盘的窗口在取消保护后不会再于重新显示时闪出白色缓存画面。若隐藏状态无法安全恢复，OffStage 会保留遮盖与恢复记录，等窗口真正显示时自动完成恢复。
+- **修复没有保护窗口却仍提示退出**：只剩等待窗口重新显示后恢复的休眠记录时，顶栏不再把它计为活动保护，关闭程序会保存恢复记录后直接退出，不会弹窗或强行显示目标窗口。仍有实际受保护窗口、待处理操作或应用规则时，退出确认照常列出并恢复。
+- Windows 10 2004 及以上、Windows 11 x64；同时支持 64 位与 32 位目标。发布版未做商业代码签名。
 
 ## 系统要求与注意事项
 

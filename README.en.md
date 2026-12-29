@@ -2,7 +2,7 @@
 
 English | [简体中文](README.md)
 
-**Current release: v0.7.4 (public demo build)**
+**Current release: v0.7.6**
 
 OffStage is a completely free Windows privacy tool. Pick a visible window on your computer and make it **disappear from screen sharing, livestreams, recordings, and screenshots**, or show up as a **black rectangle** in captures. The window remains visible and usable on your own display: OffStage never minimizes it or hides it from you.
 
@@ -10,22 +10,22 @@ OffStage is a completely free Windows privacy tool. Pick a visible window on you
 
 > This repository distributes compiled public demo builds, usage notes, and privacy notices only. No source code is published here. Get official builds from this repository's Releases, the official website, or the Microsoft Store.
 
-## Download v0.7.4
+## Download v0.7.6
 
-- [OffStage-v0.7.4.exe](https://github.com/yayan-web/OffStage-Releases/releases/download/v0.7.4/OffStage-v0.7.4.exe)
-- [OffStage-v0.7.4.exe.sha256](https://github.com/yayan-web/OffStage-Releases/releases/download/v0.7.4/OffStage-v0.7.4.exe.sha256)
+- [OffStage-v0.7.6.exe](https://github.com/yayan-web/OffStage-Releases/releases/download/v0.7.6/OffStage-v0.7.6.exe)
+- [OffStage-v0.7.6.exe.sha256](https://github.com/yayan-web/OffStage-Releases/releases/download/v0.7.6/OffStage-v0.7.6.exe.sha256)
 - The official website always offers the latest build; GitHub and Microsoft Store updates may lag behind.
 
 **SHA-256:**
 
 ```text
-157CA2FB6CEE6D72B59C7B14993D8283E6376027168AB121FAE8E31B291800E6  OffStage-v0.7.4.exe
+CEA481EAA57E68FE0634EE755438C12F3CEB3594AAD89F3B9DDEDE8BD5AB9686  OffStage-v0.7.6.exe
 ```
 
 Verify the file in PowerShell after downloading:
 
 ```powershell
-Get-FileHash .\OffStage-v0.7.4.exe -Algorithm SHA256
+Get-FileHash .\OffStage-v0.7.6.exe -Algorithm SHA256
 ```
 
 The hexadecimal value should match the hash above (case-insensitive).
@@ -53,11 +53,12 @@ The hexadecimal value should match the hash above (case-insensitive).
 - **Recovery after an interrupted session.** Protection records and the ownership needed for recovery stay on your computer. If protection was still active after an abnormal exit, the next launch only tries to restore the original state, never to protect the window again. Unreadable or unwritable records are preserved and reported.
 - **Local privacy.** No account, telemetry, advertising SDK, analytics service, or automatic update check. Window enumeration and processing run locally. Network requests come only from pages you open yourself (website, Store, support page) or from your browser/GitHub when downloading an update.
 
-## v0.7.4 highlights
+## v0.7.6 highlights
 
-- New or improved: event-driven fast preflight for new windows, pre-protection of hidden windows on their first reveal from the tray, and tray hide-cache protection for 32-bit windows.
-- Fixes: unresponsive or hanging tray exits, restore races, stale DWM records, and QQ's hidden input-method helper window that caused repeated DWM `0x80070057` errors during restore.
-- v0.7.4 is the stable, free Windows x64 release with both 64-bit and 32-bit target support. Release binaries are not commercially code-signed.
+- **A new brand icon:** a midnight-navy rounded tile with a ruby velvet stage curtain over pale frosted glass. The executable, system tray, website and social cards, and Microsoft Store tile assets all use the new identity.
+- **Fixed the white flash when reopening WeChat:** a window hidden to the tray no longer flashes a stale white cached frame when it is shown again after protection was cancelled. If a hidden surface cannot be restored safely, OffStage keeps the cover and recovery record and completes restoration automatically once the window is actually visible.
+- **Fixed the exit prompt when nothing is protected:** a dormant record waiting for a hidden window to be shown again is no longer counted as active protection. Closing OffStage saves the recovery record and exits without a prompt or forcing the target window into view. Real protected windows, pending work, and app rules still produce the normal exit confirmation.
+- Windows 10 2004 or later and Windows 11, x64; both 64-bit and 32-bit targets are supported. Release binaries are not commercially code-signed.
 
 ## Requirements and safety notes
 

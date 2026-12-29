@@ -1,7 +1,7 @@
 # 隐私声明 · OffStage
 
-**适用版本：** OffStage v0.7.4（Windows x64）
-**生效日期：** 2026-12-22
+**适用版本：** OffStage v0.7.6（Windows x64）
+**生效日期：** 2026-12-29
 
 [English](PRIVACY.md) · **简体中文**
 
@@ -56,10 +56,10 @@ OffStage 本身不会通过网络发送统计分析、崩溃报告、窗口标�
 
 ## 5. 安全与适用范围
 
-OffStage 改变的是所选窗口在当前 Windows 会话中被屏幕捕获时的显示方式。它不是杀毒软件，也不能防御管理员权限的程序、内核级录屏、摄像头拍摄或他人直接看你的屏幕。OffStage 以编译版本分发，源代码不公开。请从[官方 Releases 仓库](https://github.com/yayan-web/OffStage-Releases/releases)或[官方网站](https://offstage.xin/)获取官方版本，并核对公布的 SHA-256。
+OffStage 改变的是所选窗口在当前 Windows 会话中被屏幕捕获时的显示方式。它不是杀毒软件，也不能防御管理员权限的程序、内核级录屏、摄像头拍摄或他人直接看你的屏幕。源代码发布在 [OffStage 仓库](https://github.com/yayan-web/OffStage)；请从该仓库的 GitHub Releases 获取官方版本，并核对公布的 SHA-256。
 
 ## 6. 问题与变更
 
-如对本声明或数据处理有疑问，请在 [OffStage Releases 仓库的 Issues](https://github.com/yayan-web/OffStage-Releases/issues) 提问。不要在公开 issue 中发布访问令牌、私密窗口内容或其他敏感信息。
+如对本声明或数据处理有疑问，请在 [OffStage 仓库的 Issues](https://github.com/yayan-web/OffStage/issues) 提问。不要在公开 issue 中发布访问令牌、私密窗口内容或其他敏感信息。
 
 本声明适用于上文列出的版本，并会随实际数据处理方式的变化而更新。
