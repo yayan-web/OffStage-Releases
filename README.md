@@ -1,14 +1,22 @@
-# OffStage — 窗口隐私控制
+# OffStage — 屏幕共享时隐藏窗口的 Windows 隐私工具
 
 [简体中文](README.md) | [English](README.en.md)
 
-**当前版本：v0.7.6**
+### 共享屏幕，不共享那个窗口。
 
 OffStage 是一款完全免费的 Windows 窗口隐私工具。选择本机正在显示的窗口，让它在屏幕共享、直播、录屏或截图中**消失**，或者显示为**黑屏**；窗口在你自己的屏幕上仍然正常显示、正常操作。OffStage 不会最小化窗口，也不会把它从你的屏幕上藏起来。
 
-**下载：** [GitHub Releases](https://github.com/yayan-web/OffStage-Releases/releases/latest) · [官方网站 offstage.xin](https://offstage.xin/) · [Microsoft Store](https://apps.microsoft.com/detail/9NPHG4SCR9MD) · [旧站入口（保留）](https://gengleida.cn/Offstage/)
+**Windows 10 / 11 · x64**　｜　**完全免费，全部功能开放**　｜　**单个便携 EXE，无需安装**　｜　**无需账号，无遥测**
 
-> 本仓库只发布编译好的公开演示版本、使用说明和隐私声明，不公开源代码。请从本仓库 Releases、官方网站或 Microsoft Store 获取官方版本。
+[**下载 OffStage v0.7.6（Windows）→**](https://github.com/yayan-web/OffStage-Releases/releases/download/v0.7.6/OffStage-v0.7.6.exe)　·　[官方网站 offstage.xin](https://offstage.xin/)　·　[Microsoft Store](https://apps.microsoft.com/detail/9NPHG4SCR9MD)  
+[GitHub Releases](https://github.com/yayan-web/OffStage-Releases/releases/latest) · [旧站入口（保留）](https://gengleida.cn/Offstage/)
+
+> **源码不公开，也不是开源项目。** 本仓库只发布编译好的公开版本、使用说明和隐私声明，不包含源代码，也不授予开源许可证。请从本仓库 Releases、官方网站或 Microsoft Store 获取官方版本；[版权与使用条款](COPYRIGHT.md)说明了允许的使用方式。
+
+<p align="center">
+  <a href="assets/protection-demo.png"><img src="assets/protection-demo.gif" alt="OffStage 保护示意动画：同一台电脑上，本机屏幕仍显示示例笔记窗口，共享画面中的该窗口消失。" width="100%"></a>
+</p>
+<p align="center"><sub><strong>保护示意动画，不是实机录屏。</strong> 演示的是“防捕获（从共享画面消失）”模式；示例文档为虚构内容。实际表现取决于共享或录制软件及系统。点击图片查看高清静态图。</sub></p>
 
 ## 下载 v0.7.6
 
@@ -40,6 +48,12 @@ Get-FileHash .\OffStage-v0.7.6.exe -Algorithm SHA256
 | **保护方式** | 防捕获（在共享画面中消失）或黑屏 |
 | **适用范围** | 64 位窗口，以及通过内置助手处理的 32 位（WOW64）窗口 |
 | **界面语言** | 简体中文、English；自动跟随 Windows 显示语言 |
+
+## 实际界面
+
+<p align="center"><img src="assets/app-dark.webp" alt="OffStage v0.7.6 深色主题的实际主界面：保护状态、应用规则、窗口搜索与窗口列表。" width="680"></p>
+
+<p align="center"><sub>OffStage v0.7.6 实际界面（English，深色主题）；界面中的窗口及应用名称仅为示例。</sub></p>
 
 ## 功能
 

@@ -1,14 +1,22 @@
-# OffStage — Window Privacy Control
+# OffStage — Hide Windows from Screen Sharing
 
 English | [简体中文](README.md)
 
-**Current release: v0.7.6**
+### Share your screen. Not that window.
 
 OffStage is a completely free Windows privacy tool. Pick a visible window on your computer and make it **disappear from screen sharing, livestreams, recordings, and screenshots**, or show up as a **black rectangle** in captures. The window remains visible and usable on your own display: OffStage never minimizes it or hides it from you.
 
-**Download:** [GitHub Releases](https://github.com/yayan-web/OffStage-Releases/releases/latest) · [Official website: offstage.xin](https://offstage.xin/) · [Microsoft Store](https://apps.microsoft.com/detail/9NPHG4SCR9MD) · [Legacy site (kept online)](https://gengleida.cn/Offstage/)
+**Windows 10 / 11 · x64**　｜　**Completely free, all features included**　｜　**One portable EXE, no installer**　｜　**No account, no telemetry**
 
-> This repository distributes compiled public demo builds, usage notes, and privacy notices only. No source code is published here. Get official builds from this repository's Releases, the official website, or the Microsoft Store.
+[**Download OffStage v0.7.6 for Windows →**](https://github.com/yayan-web/OffStage-Releases/releases/download/v0.7.6/OffStage-v0.7.6.exe)　·　[Official website: offstage.xin](https://offstage.xin/)　·　[Microsoft Store](https://apps.microsoft.com/detail/9NPHG4SCR9MD)  
+[GitHub Releases](https://github.com/yayan-web/OffStage-Releases/releases/latest) · [Legacy site (kept online)](https://gengleida.cn/Offstage/)
+
+> **Source-closed, not open source.** This repository publishes compiled public builds, usage notes, and privacy notices only. No source code is published here, and no open-source licence is granted. Get official builds from this repository's Releases, the official website, or the Microsoft Store. See the [copyright and usage terms](COPYRIGHT.md) for the permitted uses.
+
+<p align="center">
+  <a href="assets/protection-demo.png"><img src="assets/protection-demo.gif" alt="Illustrative OffStage animation: the sample note stays visible on the local screen but disappears from the shared view." width="100%"></a>
+</p>
+<p align="center"><sub><strong>Illustrative animation, not a screen recording.</strong> Shows exclude-from-capture mode; the sample document is fictional. Actual results depend on the capture app and system. Click the image for the high-resolution still.</sub></p>
 
 ## Download v0.7.6
 
@@ -40,6 +48,12 @@ The hexadecimal value should match the hash above (case-insensitive).
 | **Protection modes** | Exclude from capture (disappears from shares) or blackout |
 | **Coverage** | 64-bit windows, plus 32-bit (WOW64) windows through an embedded helper |
 | **Interface languages** | Simplified Chinese and English; follows the Windows display language automatically |
+
+## Interface
+
+<p align="center"><img src="assets/app-dark.webp" alt="The actual OffStage v0.7.6 interface in its dark theme, showing protection status, app rules, window search and the window list." width="680"></p>
+
+<p align="center"><sub>The actual OffStage v0.7.6 interface (English, dark theme). Window and app names shown in the UI are examples.</sub></p>
 
 ## Features
 
