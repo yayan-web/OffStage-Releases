@@ -4,6 +4,8 @@ English | [简体中文](README.md)
 
 ### Share your screen. Not that window.
 
+**Current release: v0.8.0**
+
 OffStage is a completely free Windows privacy tool. Pick a visible window on your computer and make it **disappear from screen sharing, livestreams, recordings, and screenshots**, or show up as a **black rectangle** in captures. The window remains visible and usable on your own display: OffStage never minimizes it or hides it from you.
 
 **Windows 10 / 11 · x64**　｜　**Completely free, all features included**　｜　**One portable EXE, no installer**　｜　**No account, no telemetry**
@@ -18,22 +20,22 @@ OffStage is a completely free Windows privacy tool. Pick a visible window on you
 </p>
 <p align="center"><sub><strong>Illustrative animation, not a screen recording.</strong> Shows exclude-from-capture mode; the sample document is fictional. Actual results depend on the capture app and system. Click the image for the high-resolution still.</sub></p>
 
-## Download v0.7.6
+## Download v0.8.0
 
-- [OffStage-v0.7.6.exe](https://github.com/yayan-web/OffStage-Releases/releases/download/v0.7.6/OffStage-v0.7.6.exe)
-- [OffStage-v0.7.6.exe.sha256](https://github.com/yayan-web/OffStage-Releases/releases/download/v0.7.6/OffStage-v0.7.6.exe.sha256)
+- [OffStage-v0.8.0.exe](https://github.com/yayan-web/OffStage-Releases/releases/download/v0.8.0/OffStage-v0.8.0.exe)
+- [OffStage-v0.8.0.exe.sha256](https://github.com/yayan-web/OffStage-Releases/releases/download/v0.8.0/OffStage-v0.8.0.exe.sha256)
 - The official website always offers the latest build; GitHub and Microsoft Store updates may lag behind.
 
 **SHA-256:**
 
 ```text
-CEA481EAA57E68FE0634EE755438C12F3CEB3594AAD89F3B9DDEDE8BD5AB9686  OffStage-v0.7.6.exe
+ECE380E76E855109104986C0E2222DF398F4DF6D051D969F20FCFBCCFF4907A6  OffStage-v0.8.0.exe
 ```
 
 Verify the file in PowerShell after downloading:
 
 ```powershell
-Get-FileHash .\OffStage-v0.7.6.exe -Algorithm SHA256
+Get-FileHash .\OffStage-v0.8.0.exe -Algorithm SHA256
 ```
 
 The hexadecimal value should match the hash above (case-insensitive).
@@ -47,7 +49,7 @@ The hexadecimal value should match the hash above (case-insensitive).
 | **Installation** | One standalone EXE; no installer |
 | **Protection modes** | Exclude from capture (disappears from shares) or blackout |
 | **Coverage** | 64-bit windows, plus 32-bit (WOW64) windows through an embedded helper |
-| **Interface languages** | Simplified Chinese and English; follows the Windows display language automatically |
+| **Interface** | Light / dark theme and Simplified Chinese / English, switchable instantly in Settings with your choice remembered |
 
 ## Interface
 
@@ -60,6 +62,8 @@ The hexadecimal value should match the hash above (case-insensitive).
 - **Exclude from capture or black out.** In exclude mode, viewers cannot see the window in shares or recordings while it stays visible locally. In blackout mode, the window appears black in captures and remains usable on your display.
 - **This window only or an entire app.** Protect one window, or create an app-wide rule so the program's new windows (for example, a new QQ chat window) are protected automatically. You can end an app rule after confirming; restoring a single window does not end the rule, and the rule does not immediately re-protect a window you restored.
 - **Find running apps.** The window list updates automatically and filters by process name, window title, or app name. Apps running only in the tray or in the background, with no visible window right now, are also discoverable. You can arm an app rule before its first window opens.
+- **See windows by state.** The compact toolbar offers Protected, App rules and Pending filters with counts, so a busy window list can be narrowed to what needs attention.
+- **Lightweight Settings panel.** Switch between light and dark themes or Simplified Chinese and English from inside the app, and separately enable **Hide sensitive window titles**. When enabled, original titles are not used for rows, tooltips, accessibility names or search.
 - **64-bit and 32-bit programs.** An embedded x86 helper handles 32-bit (WOW64) targets, so no extra file has to be shipped. It requires Microsoft .NET Framework 4.x. If the runtime is missing, the UI explains this and links to Microsoft's official download page; OffStage never downloads or installs it automatically. 64-bit protection is unaffected.
 - **Protection stays enforced.** Showing, hiding, revealing from the tray, and title changes trigger rechecks. If Windows or an app clears a protection attribute, OffStage tries to reapply it. App-wide rules use a fast preflight for newly opened windows, backed by a low-frequency audit.
 - **Careful restoration.** Restoring a window, restoring everything, or quitting removes protection and refreshes the cached image while the window is still obscured, reducing stale frames. OffStage only clears hide-cache state it has confirmed it owns and never takes over an app's own setting.
@@ -67,12 +71,12 @@ The hexadecimal value should match the hash above (case-insensitive).
 - **Recovery after an interrupted session.** Protection records and the ownership needed for recovery stay on your computer. If protection was still active after an abnormal exit, the next launch only tries to restore the original state, never to protect the window again. Unreadable or unwritable records are preserved and reported.
 - **Local privacy.** No account, telemetry, advertising SDK, analytics service, or automatic update check. Window enumeration and processing run locally. Network requests come only from pages you open yourself (website, Store, support page) or from your browser/GitHub when downloading an update.
 
-## v0.7.6 highlights
+## v0.8.0 highlights
 
-- **A new brand icon:** a midnight-navy rounded tile with a ruby velvet stage curtain over pale frosted glass. The executable, system tray, website and social cards, and Microsoft Store tile assets all use the new identity.
-- **Fixed the white flash when reopening WeChat:** a window hidden to the tray no longer flashes a stale white cached frame when it is shown again after protection was cancelled. If a hidden surface cannot be restored safely, OffStage keeps the cover and recovery record and completes restoration automatically once the window is actually visible.
-- **Fixed the exit prompt when nothing is protected:** a dormant record waiting for a hidden window to be shown again is no longer counted as active protection. Closing OffStage saves the recovery record and exits without a prompt or forcing the target window into view. Real protected windows, pending work, and app rules still produce the normal exit confirmation.
-- Windows 10 2004 or later and Windows 11, x64; both 64-bit and 32-bit targets are supported. Release binaries are not commercially code-signed.
+- **A clearer interface.** The top statistics now live in a compact toolbar with Protected, App rules and Pending filters and counts. The lightweight Settings panel switches light / dark themes and Simplified Chinese / English with immediate, remembered choices.
+- **Hide sensitive window titles.** This separate Settings option stops original titles being used in window rows, tooltips, accessibility names and search.
+- **More reliable recovery.** Deferred-restore visibility handling is fixed; failed, cancelled or unverified restores keep their records; unfinished deferred restores can no longer be missed on exit. The update also fixes a journal-unavailable retry loop, premature clearing of journal errors, failed engine-command delivery and settings-file durability.
+- **Release and integration fixes.** Debug builds use a separate `OffStage-Dev` data directory, and the distributed copy is run from a release folder without a Low integrity label so Windows does not reject the recovery journal.
 
 ## Requirements and safety notes
 
@@ -87,6 +91,7 @@ The hexadecimal value should match the hash above (case-insensitive).
 ## Privacy, help, and copyright
 
 - [Privacy Notice (English)](PRIVACY.md) · [隐私声明（简体中文）](PRIVACY.zh-CN.md)
+- [Changelog](CHANGELOG.md)
 - [Issues and feedback](https://github.com/yayan-web/OffStage-Releases/issues) · [Support page](https://gengleida.cn/support/)
 - [Copyright notice](COPYRIGHT.md) · [Trademark and brand-use policy](TRADEMARKS.md) · [Report a security vulnerability](SECURITY.md)
 - [Release verification, SBOM and provenance](docs/RELEASE_VERIFICATION.md) · [Third-party Rust components and licences](docs/THIRD_PARTY_NOTICES.md)

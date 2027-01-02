@@ -45,6 +45,8 @@ The application opens a web page in your default browser only when you click a l
 
 Those web pages are operated by their respective providers and are governed by their own privacy policies. Like any ordinary web visit, the site can receive your IP address, browser details and request metadata. OffStage does not attach window titles, process names, settings or other local data to the browser launch. You can use 64-bit protection and the rest of the application without opening these links.
 
+The website at `https://offstage.xin/` is a static page that sets no cookies and loads no advertising or third-party analytics scripts. To count visits and downloads, the page sends one anonymous count request to `https://gengleida.cn/` (operated by the same author), containing the page path, referrer, time, browser details and IP address used for deduplication; download links also redirect through `gengleida.cn` before returning to the EXE on `offstage.xin`. These counts set no cookies, are not used for advertising profiling, and never include OffStage's window or local data.
+
 ## 4. Collection, sharing and tracking
 
 - OffStage has no account system, analytics backend, crash upload, behavioural profiling or advertising component.
