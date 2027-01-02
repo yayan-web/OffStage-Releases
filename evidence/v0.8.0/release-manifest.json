@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 1,
+  "product": "OffStage",
+  "version": "0.8.0",
+  "releaseTag": "v0.8.0",
+  "recordedAtUTC": "2027-01-02T10:00:08Z",
+  "repositories": {
+    "releaseArtifacts": "https://github.com/yayan-web/OffStage-Releases",
+    "source": "https://github.com/yayan-web/OffStage",
+    "sourceVisibility": "private-source-available-proprietary"
+  },
+  "officialChannels": [
+    "https://offstage.xin/",
+    "https://github.com/yayan-web/OffStage-Releases/releases/tag/v0.8.0"
+  ],
+  "artifacts": {
+    "githubReleaseExecutable": {
+      "file": "OffStage-v0.8.0.exe",
+      "bytes": 5741568,
+      "sha256": "ece380e76e855109104986c0e2222df398f4df6d051d969f20fcfbccff4907a6",
+      "official": true,
+      "channel": "GitHub Releases",
+      "signature": "NotSigned"
+    }
+  },
+  "source": {
+    "tag": "v0.8.0",
+    "note": "Source-available, not open source. The source repository is private; the release tag identifies the source tree used for this build."
+  },
+  "build": {
+    "publishedExecutableBytes": 5741568,
+    "publishedExecutableSha256": "ece380e76e855109104986c0e2222df398f4df6d051d969f20fcfbccff4907a6",
+    "independentCleanRebuild": "not-performed-for-this-record",
+    "bitForBitReproducibleClaim": false,
+    "note": "Built locally from the v0.8.0 source tree. No separate clean rebuild or byte-for-byte reproducibility claim is made for this record.",
+    "toolchain": {
+      "cargo": "1.100.1",
+      "cargoCommit": "3acc79c0c",
+      "rustc": "1.100.1",
+      "rustcCommit": "20ddd01716a87c0fcf06ae4752d85a4abc15bcdf",
+      "gccImplementation": "gcc_impl_win-64 13.2.0",
+      "binutils": "2.46.1"
+    }
+  },
+  "sbom": {
+    "file": "offstage-rust-v0.8.0.cdx.json",
+    "bytes": 192354,
+    "sha256": "51809e62b5091174e91964b128bfd7cf3d98a04178e6f1d13e805c2dba1521ca",
+    "format": "CycloneDX",
+    "specVersion": "1.5",
+    "components": 182,
+    "dependencies": 183,
+    "target": "x86_64-pc-windows-gnu",
+    "normalized": true,
+    "schemaValidation": "v0.7.6 record passed CycloneDX 1.5 draft-7 validation; v0.8.0 refresh changes metadata, the root component and one dependency ref only",
+    "derivation": "Dependency graph unchanged from v0.7.6; root component, release identifiers, timestamp and executable digest refreshed without re-running cargo-cyclonedx."
+  },
+  "thirdPartyNotices": {
+    "file": "THIRD_PARTY_NOTICES.md",
+    "bytes": 18889,
+    "sha256": "133998b1a41ae153e5cf688163342d0dc2d7cbd6f11ad935284f5271351dec03",
+    "note": "Readable inventory derived from SBOM; not legal advice and does not replace upstream licence texts."
+  },
+  "attestation": {
+    "status": "configured-workflow-pending",
+    "workflow": ".github/workflows/release-attestation.yml",
+    "trigger": "release: published",
+    "scope": "GitHub build provenance for the published executable digest; not an audit, malware guarantee or source-to-binary equivalence proof.",
+    "note": "The release repository contains a workflow that attests the published executable after release publication. If no verified attestation can be retrieved, treat the claim as unconfirmed."
+  },
+  "authenticode": {
+    "githubExecutable": "NotSigned"
+  },
+  "registrations": {
+    "copyright": "No registration claimed",
+    "trademark": "No registration claimed"
+  }
+}

@@ -10,7 +10,7 @@ OffStage 是一款完全免费的 Windows 窗口隐私工具。选择本机正�
 
 **Windows 10 / 11 · x64**　｜　**完全免费，全部功能开放**　｜　**单个便携 EXE，无需安装**　｜　**无需账号，无遥测**
 
-[**下载 OffStage v0.7.6（Windows）→**](https://github.com/yayan-web/OffStage-Releases/releases/download/v0.7.6/OffStage-v0.7.6.exe)　·　[官方网站 offstage.xin](https://offstage.xin/)　·　[Microsoft Store](https://apps.microsoft.com/detail/9NPHG4SCR9MD)  
+[**下载 OffStage v0.8.0（Windows）→**](https://github.com/yayan-web/OffStage-Releases/releases/download/v0.8.0/OffStage-v0.8.0.exe)　·　[官方网站 offstage.xin](https://offstage.xin/)　·　[Microsoft Store](https://apps.microsoft.com/detail/9NPHG4SCR9MD)<br>
 [GitHub Releases](https://github.com/yayan-web/OffStage-Releases/releases/latest) · [旧站入口（保留）](https://gengleida.cn/Offstage/)
 
 > **源码不公开，也不是开源项目。** 本仓库只发布编译好的公开版本、使用说明和隐私声明，不包含源代码，也不授予开源许可证。请从本仓库 Releases、官方网站或 Microsoft Store 获取官方版本；[版权与使用条款](COPYRIGHT.md)说明了允许的使用方式。
@@ -55,7 +55,7 @@ Get-FileHash .\OffStage-v0.8.0.exe -Algorithm SHA256
 
 <p align="center"><img src="assets/app-dark.webp" alt="OffStage v0.7.6 深色主题的实际主界面：保护状态、应用规则、窗口搜索与窗口列表。" width="680"></p>
 
-<p align="center"><sub>OffStage v0.7.6 实际界面（English，深色主题）；界面中的窗口及应用名称仅为示例。</sub></p>
+<p align="center"><sub>v0.7.6 深色主题界面（旧版截图）；v0.8.0 新增紧凑状态筛选与设置入口，见更新日志。界面中的窗口及应用名称仅为示例。</sub></p>
 
 ## 功能
 
@@ -76,7 +76,7 @@ Get-FileHash .\OffStage-v0.8.0.exe -Algorithm SHA256
 - **更清楚的界面**：顶部统计合并为紧凑工具栏，新增“已保护 / 应用规则 / 待处理”状态筛选与数量汇总；轻量设置面板可切换白天 / 夜间主题，并即时切换简体中文 / English。
 - **敏感窗口标题可隐藏**：在设置面板中单独开启后，窗口行、悬停信息、无障碍名称与搜索均不再使用原始标题。
 - **恢复更可靠**：修复延迟恢复可见性的反向判断；恢复失败、取消或身份无法确认时保留记录，退出时不再遗漏尚未完成的延迟恢复。修复恢复日志不可写时的忙重试循环、日志恢复后错误过早清除、引擎命令发送失败仍等待无效确认，以及设置文件写入可靠性等问题。
-- **发布与集成改进**：调试版本使用独立的 `OffStage-Dev` 数据目录；正式副本从无 Low 完整性标签的发布目录运行，避免恢复日志被 Windows 拒绝写入。
+- **发布与集成改进**：调试版本使用独立的 `OffStage-Dev` 数据目录；正式副本请放在普通目录运行，避免 Low 完整性标签使 Windows 拒绝写入恢复日志。
 
 ## 系统要求与注意事项
 
@@ -98,4 +98,4 @@ Get-FileHash .\OffStage-v0.8.0.exe -Algorithm SHA256
 
 OffStage 会按 [COPYRIGHT.md](COPYRIGHT.md) 的条款提供编译版本和文档；本仓库不包含源代码，也不提供开源许可证。
 
-发布包未做商业代码签名；请从官方渠道下载后核对哈希。清理构建与官方发布的字节差异、GitHub 来源证明的适用范围，以及“哪些不是安全审计或法律注册”，都在[发布验证说明](docs/RELEASE_VERIFICATION.md)中如实列明。
+发布包未做商业代码签名；请从官方渠道下载后核对哈希。本次发布未提供独立重建；GitHub 来源证明的适用范围以及“哪些不是安全审计或法律注册”，都在[发布验证说明](docs/RELEASE_VERIFICATION.md)中如实列明。

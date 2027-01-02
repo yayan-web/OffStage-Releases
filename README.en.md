@@ -10,7 +10,7 @@ OffStage is a completely free Windows privacy tool. Pick a visible window on you
 
 **Windows 10 / 11 · x64**　｜　**Completely free, all features included**　｜　**One portable EXE, no installer**　｜　**No account, no telemetry**
 
-[**Download OffStage v0.7.6 for Windows →**](https://github.com/yayan-web/OffStage-Releases/releases/download/v0.7.6/OffStage-v0.7.6.exe)　·　[Official website: offstage.xin](https://offstage.xin/)　·　[Microsoft Store](https://apps.microsoft.com/detail/9NPHG4SCR9MD)  
+[**Download OffStage v0.8.0 for Windows →**](https://github.com/yayan-web/OffStage-Releases/releases/download/v0.8.0/OffStage-v0.8.0.exe)　·　[Official website: offstage.xin](https://offstage.xin/)　·　[Microsoft Store](https://apps.microsoft.com/detail/9NPHG4SCR9MD)<br>
 [GitHub Releases](https://github.com/yayan-web/OffStage-Releases/releases/latest) · [Legacy site (kept online)](https://gengleida.cn/Offstage/)
 
 > **Source-closed, not open source.** This repository publishes compiled public builds, usage notes, and privacy notices only. No source code is published here, and no open-source licence is granted. Get official builds from this repository's Releases, the official website, or the Microsoft Store. See the [copyright and usage terms](COPYRIGHT.md) for the permitted uses.
@@ -55,7 +55,7 @@ The hexadecimal value should match the hash above (case-insensitive).
 
 <p align="center"><img src="assets/app-dark.webp" alt="The actual OffStage v0.7.6 interface in its dark theme, showing protection status, app rules, window search and the window list." width="680"></p>
 
-<p align="center"><sub>The actual OffStage v0.7.6 interface (English, dark theme). Window and app names shown in the UI are examples.</sub></p>
+<p align="center"><sub>The v0.7.6 dark-theme interface (older screenshot); v0.8.0 adds compact status filters and Settings. Window and app names are examples.</sub></p>
 
 ## Features
 
@@ -76,7 +76,7 @@ The hexadecimal value should match the hash above (case-insensitive).
 - **A clearer interface.** The top statistics now live in a compact toolbar with Protected, App rules and Pending filters and counts. The lightweight Settings panel switches light / dark themes and Simplified Chinese / English with immediate, remembered choices.
 - **Hide sensitive window titles.** This separate Settings option stops original titles being used in window rows, tooltips, accessibility names and search.
 - **More reliable recovery.** Deferred-restore visibility handling is fixed; failed, cancelled or unverified restores keep their records; unfinished deferred restores can no longer be missed on exit. The update also fixes a journal-unavailable retry loop, premature clearing of journal errors, failed engine-command delivery and settings-file durability.
-- **Release and integration fixes.** Debug builds use a separate `OffStage-Dev` data directory, and the distributed copy is run from a release folder without a Low integrity label so Windows does not reject the recovery journal.
+- **Packaging and integration fixes.** Debug builds use a separate `OffStage-Dev` data directory. Run the distributed copy from a normal folder without a Low integrity label so Windows does not reject the recovery journal.
 
 ## Requirements and safety notes
 
@@ -98,4 +98,4 @@ The hexadecimal value should match the hash above (case-insensitive).
 
 OffStage's compiled builds and documentation are provided under [COPYRIGHT.md](COPYRIGHT.md). This repository contains no source code and grants no open-source licence.
 
-Release binaries are not commercially code-signed; download from an official channel and check the hash. The [verification record](docs/RELEASE_VERIFICATION.md) states plainly where the clean rebuild differs from the published bytes, what GitHub provenance can establish, and what is not a security audit or legal registration.
+Release binaries are not commercially code-signed; download from an official channel and check the hash. The [verification record](docs/RELEASE_VERIFICATION.md) states plainly that this release provides no independent rebuild, the scope of any GitHub provenance, and what is not a security audit or legal registration.

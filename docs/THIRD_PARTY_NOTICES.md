@@ -1,8 +1,8 @@
-# Third-party Rust components — OffStage v0.7.6
+# Third-party Rust components — OffStage v0.8.0
 
 This is a readable inventory of the **182 Rust crates** recorded for the Windows GNU release
-in [the normalized CycloneDX SBOM](../evidence/v0.7.6/offstage-rust-v0.7.6.cdx.json).
-It is informational and is not legal advice or a replacement for the upstream licence texts.
+in [the normalized CycloneDX SBOM](../evidence/v0.8.0/offstage-rust-v0.8.0.cdx.json).
+The Cargo dependency entries are unchanged from v0.7.6; the v0.8.0 SBOM refreshes only release metadata and the executable digest. It is informational and is not legal advice or a replacement for the upstream licence texts.
 
 The following are SPDX licence expressions reported by the crates, not a choice made by OffStage.
 Where a crate is dual- or multi-licensed, its upstream terms govern which option applies. Some
@@ -200,4 +200,4 @@ OffStage's own application code remains under its source-available proprietary n
 | 181 | [zerovec-derive](https://crates.io/crates/zerovec-derive/0.11.7) | 0.11.7 | `Unicode-3.0` |
 | 182 | [zlib-rs](https://crates.io/crates/zlib-rs/0.6.10) | 0.6.10 | `Zlib` |
 
-Source of record: [normalized SBOM](../evidence/v0.7.6/offstage-rust-v0.7.6.cdx.json), whose SHA-256 is in [SHA256SUMS](../evidence/v0.7.6/SHA256SUMS).
+Source of record: [normalized SBOM](../evidence/v0.8.0/offstage-rust-v0.8.0.cdx.json), whose SHA-256 is in [SHA256SUMS](../evidence/v0.8.0/SHA256SUMS).
