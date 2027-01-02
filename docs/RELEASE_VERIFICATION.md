@@ -31,13 +31,13 @@ The lowercase hash must equal `ece380e76e855109104986c0e2222df398f4df6d051d969f2
 
 ## GitHub artifact attestation
 
-The release repository includes a GitHub Actions workflow (`.github/workflows/release-attestation.yml`) that is triggered when the release is published. It downloads the public `OffStage-v0.8.0.exe`, verifies it against `evidence/v0.8.0/SHA256SUMS`, and submits its digest for GitHub build-provenance attestation. If the workflow completes successfully, verify it with:
+The release repository's GitHub Actions workflow (`.github/workflows/release-attestation.yml`) ran successfully when the release was published on 2027-01-02. [Workflow run 53283094285](https://github.com/yayan-web/OffStage-Releases/actions/runs/53283094285) downloaded the public `OffStage-v0.8.0.exe`, verified it against `evidence/v0.8.0/SHA256SUMS`, and submitted its digest for GitHub build-provenance attestation. At publication time GitHub's attestations API returned one attestation for `sha256:ece380e76e855109104986c0e2222df398f4df6d051d969f20fcfbccff4907a6`. The signed attestation bundle is retained for 90 days as a workflow artifact. Verify it with:
 
 ```powershell
 gh attestation verify .\OffStage-v0.8.0.exe --repo yayan-web/OffStage-Releases
 ```
 
-Check that the verified subject digest is the SHA-256 above and that the signer identity is the `yayan-web/OffStage-Releases` repository's GitHub Actions workflow. An attestation binds the published bytes to that workflow identity; it is not a code review, a malware guarantee, a statement that the source repository is open source, or proof that the original compiler ran on an uncompromised machine. If no verified attestation can be retrieved, treat the claim as unconfirmed. Do not treat a checksum as a substitute for an attestation.
+Check that the verified subject digest is the SHA-256 above and that the signer identity is the `yayan-web/OffStage-Releases` repository's GitHub Actions workflow. An attestation binds the published bytes to that workflow identity; it is not a code review, a malware guarantee, a statement that the source repository is open source, or proof that the original compiler ran on an uncompromised machine. The successful workflow run and the attestation's availability in GitHub's API were checked for this record; the `gh attestation verify` command was not run in the release environment. If no verified attestation can be retrieved, treat the claim as unconfirmed. Do not treat a checksum as a substitute for an attestation.
 
 ## Software bill of materials and licence notices
 

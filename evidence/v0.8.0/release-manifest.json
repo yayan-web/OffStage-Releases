@@ -62,11 +62,16 @@
     "note": "Readable inventory derived from SBOM; not legal advice and does not replace upstream licence texts."
   },
   "attestation": {
-    "status": "configured-workflow-pending",
+    "status": "public-attestation-available",
     "workflow": ".github/workflows/release-attestation.yml",
     "trigger": "release: published",
+    "workflowRun": "https://github.com/yayan-web/OffStage-Releases/actions/runs/53283094285",
+    "workflowConclusion": "success",
+    "subjectDigest": "sha256:ece380e76e855109104986c0e2222df398f4df6d051d969f20fcfbccff4907a6",
+    "attestationApi": "https://api.github.com/repos/yayan-web/OffStage-Releases/attestations/sha256:ece380e76e855109104986c0e2222df398f4df6d051d969f20fcfbccff4907a6",
+    "checkedAt": "2027-01-02",
     "scope": "GitHub build provenance for the published executable digest; not an audit, malware guarantee or source-to-binary equivalence proof.",
-    "note": "The release repository contains a workflow that attests the published executable after release publication. If no verified attestation can be retrieved, treat the claim as unconfirmed."
+    "note": "Workflow run 53283094285 completed successfully and GitHub's attestations API returned one attestation for the subject digest at publication time. Verify with gh attestation verify; if none can be retrieved, treat the claim as unconfirmed."
   },
   "authenticode": {
     "githubExecutable": "NotSigned"
